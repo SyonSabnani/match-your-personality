@@ -9,12 +9,23 @@
 </head>
 <body>
 
+  <!-- SCREEN 1: NAME -->
   <div class="container" id="name-screen">
     <h1>Match Your Personality</h1>
     <p class="subtitle">Let's Find Your Avenger!</p>
 
     <input type="text" id="name-input" placeholder="Enter your name" />
     <button id="proceed-btn">Proceed</button>
+  </div> 
+  <!-- ^ Notice this closing div! It closes name-screen before quiz-screen starts -->
+
+  <!-- SCREEN 2: QUIZ -->
+  <div class="container hidden" id="quiz-screen">
+    <h2 id="greeting-text">Let's find your match</h2>
+    <div id="sliders-container">
+      <!-- Sliders will go here later -->
+    </div>
+    <button id="submit-btn">Find Your Avenger</button>
   </div>
 
   <script src="script.js"></script>
