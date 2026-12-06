@@ -41,6 +41,8 @@ A web app that matches your personality traits to an Avenger, using Euclidean di
 - [ ] Alignment: Decide between left-aligned card or center-aligned stacked sliders.
 - [ ] Add the 🕷️ favicon to the browser tab.
 - [ ] Animations: Add smooth transitions when switching screens.
+- [ ] Use Adobe Express/Illustrator to design a custom background pattern or SVG icon (if needed).
+- [ ]Use Adobe Fonts to check if a premium font elevates the title design.
 
 ### ⏳ Day 8: Audio & Effects
 - [ ] Add a "Click" sound effect or background music (optional).
@@ -55,3 +57,5 @@ A web app that matches your personality traits to an Avenger, using Euclidean di
 - [ ] Deploy to GitHub Pages (get the live link).
 - [ ] Write a killer README for recruiters.
 - [ ] Post on LinkedIn with the link.
+- [ ] Design a high-quality banner/thumbnail for the LinkedIn post using Adobe Express.
+- [ ] Use Adobe tools to capture/edit polished screenshots of the final app.

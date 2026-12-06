@@ -1,30 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Match Your Personality</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- SCREEN 1: NAME -->
+  <!-- SCREEN 1 -->
   <div class="container" id="name-screen">
     <h1>Match Your Personality</h1>
     <p class="subtitle">Let's Find Your Avenger!</p>
-
     <input type="text" id="name-input" placeholder="Enter your name" />
     <button id="proceed-btn">Proceed</button>
   </div> 
-  <!-- ^ Notice this closing div! It closes name-screen before quiz-screen starts -->
 
-  <!-- SCREEN 2: QUIZ -->
+  <!-- SCREEN 2 (It starts hidden!) -->
   <div class="container hidden" id="quiz-screen">
     <h2 id="greeting-text">Let's find your match</h2>
-    <div id="sliders-container">
-      <!-- Sliders will go here later -->
-    </div>
+    <div id="sliders-container"></div>
     <button id="submit-btn">Find Your Avenger</button>
   </div>
 

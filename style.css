@@ -6,8 +6,7 @@
 
 body {
   font-family: 'Outfit', sans-serif;
-  background: 
-  linear-gradient(135deg, #1f0b38, #0c2431, #082215);
+  background: linear-gradient(135deg, #1f0b38, #0c2431, #082215);
   color: #ffffff;
   min-height: 100vh;
   display: flex;
@@ -15,24 +14,43 @@ body {
   align-items: center;
 }
 
+/* The container for both screens */
 .container {
-  text-align: center;
+  width: 100%;
+  max-width: 800px;
   padding: 40px;
+  background: rgba(255, 255, 255, 0.03); /* Slight glass effect */
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
 }
 
+/* Hide the quiz screen initially */
+.hidden {
+  display: none !important;
+}
+
+/* Typography */
 h1 {
   font-size: 3rem;
   margin-bottom: 10px;
   color: #00ffcc;
+  text-align: center;
 }
 
 .subtitle {
   font-size: 1.2rem;
   color: #aaaaaa;
   margin-bottom: 40px;
+  text-align: center;
 }
 
-input {
+/* First Screen Input & Button */
+#name-screen {
+  text-align: center;
+}
+
+input[type="text"] {
   padding: 12px 20px;
   font-size: 1rem;
   border: 2px solid #444;
@@ -43,7 +61,7 @@ input {
   width: 250px;
 }
 
-input:focus {
+input[type="text"]:focus {
   border-color: #8a2be2;
 }
 
@@ -56,69 +74,82 @@ button {
   border-radius: 8px;
   cursor: pointer;
   margin-left: 10px;
-  font-weight: 700
+  font-weight: 700;
+  transition: 0.3s;
 }
 
 button:hover {
   background: #6a1b9a;
 }
-.hidden {
-  display: none;
-}
-#quiz-screen {
-  width: 100%;
-  max-width: 500px;
-  text-align: left;
-}
+
+/* --- QUIZ SCREEN STYLES --- */
 
 h2 {
-  text-align: center;
-  margin-bottom: 20px;
   color: #00ffcc;
+  margin-bottom: 30px;
+  text-align: center;
 }
 
 .slider-group {
-  margin-bottom: 15px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  margin-bottom: 30px;
+  width: 100%;
+}
+
+.label-container {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
 }
 
 .slider-group label {
-  .label-container {
-  display: flex;
-  flex-direction: column;
-  width: 180px; 
-}
-
-.slider-group label {
+  display: block;
   font-weight: 700;
   font-size: 1.1rem;
+  color: #ffffff;
 }
 
 .description {
-  font-size: 0.75rem;
-  color: #aaaaaa;
-  margin-top: 2px;
+  display: block;
+  font-size: 0.9rem;
+  color: #aaaaaa; /* Changed to grey so it looks cleaner */
+  margin-top: 4px;
+  line-height: 1.4;
 }
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-top: 10px;
 }
 
 input[type="range"] {
   flex-grow: 1;
-  margin: 0 15px;
+  margin-right: 20px;
   accent-color: #8a2be2;
+  cursor: pointer;
 }
 
 .slider-group span {
-  width: 20px;
+  width: 30px;
   text-align: right;
   font-weight: bold;
   color: #00ffcc;
+  font-size: 1.2rem;
 }
 
 #submit-btn {
   display: block;
-  margin: 40px auto 0 auto; /* This adds the spacing you wanted */
+  margin: 40px auto 0 auto;
   width: 100%;
-  max-width: 250px;
+  max-width: 300px;
+}
+/* THE ULTIMATE FORCE-FIX */
+.label-container, 
+.slider-group label, 
+.description {
+  display: block !important;
+  width: 100% !important;
+  white-space: normal !important;
+  text-align: left !important;
 }

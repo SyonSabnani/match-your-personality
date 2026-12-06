@@ -1,7 +1,4 @@
-// Match Your Personality — game logic starts Day 2
-
-// Day 1: just confirm the JS file is connected
-// 1. The Avenger Data Matrix
+// 1. Data
 const avengers = [
   { name: "Iron Man", traits: [10, 8, 9, 9, 4, 2, 8, 10, 9, 10] },
   { name: "Captain America", traits: [6, 10, 5, 10, 4, 10, 1, 6, 5, 2] },
@@ -15,11 +12,11 @@ const avengers = [
   { name: "Scarlet Witch", traits: [7, 8, 4, 5, 7, 4, 4, 7, 8, 5] }
 ];
 
-// 2. The Trait Names (for the sliders later)
 const traitNames = [
   "Intelligence", "Courage", "Humor", "Leadership", "Anger", 
   "Discipline", "Selfishness", "Swag", "Creativity", "Ego"
 ];
+
 const traitDescriptions = [
   "How quickly do you solve problems and grasp new ideas?",
   "How willing are you to face danger or take a stand, even when scared?",
@@ -32,46 +29,79 @@ const traitDescriptions = [
   "How often do you think of original, outside-the-box ideas?",
   "How highly do you think of yourself compared to others?"
 ];
-// Grab the elements from the HTML
+
+// 2. Elements
 const nameScreen = document.getElementById("name-screen");
 const quizScreen = document.getElementById("quiz-screen");
 const proceedBtn = document.getElementById("proceed-btn");
 const nameInput = document.getElementById("name-input");
 const greetingText = document.getElementById("greeting-text");
 
-// Listen for the "Proceed" button click
+// 3. Proceed Button
 proceedBtn.addEventListener("click", function() {
   const userName = nameInput.value;
   
-  // If the user didn't type anything, warn them
   if (userName === "") {
     alert("Please enter your name!");
     return;
   }
 
-  // Hide the name screen, show the quiz screen
+  // Hide first screen, show second
   nameScreen.classList.add("hidden");
   quizScreen.classList.remove("hidden");
   
-  // Update the greeting text with their name
   greetingText.innerText = `Alright ${userName}, rate yourself on these 10 traits:`;
 });
-// Grab the sliders container
+
+// 4. Generate Sliders
 const slidersContainer = document.getElementById("sliders-container");
 
-// Loop through our 10 trait names and build a slider for each
 for (let i = 0; i < traitNames.length; i++) {
-  
     const sliderHTML = `
     <div class="slider-group">
       <div class="label-container">
         <label>${traitNames[i]}</label>
         <span class="description">${traitDescriptions[i]}</span>
       </div>
-      <input type="range" min="1" max="10" value="5" id="slider-${i}" oninput="document.getElementById('val-${i}').innerText = this.value">
-      <span id="val-${i}">5</span>
+      <div class="slider-row">
+        <input type="range" min="1" max="10" value="5" id="slider-${i}" oninput="document.getElementById('val-${i}').innerText = this.value">
+        <span id="val-${i}">5</span>
+      </div>
     </div>
   `;
-  
-  slidersContainer.innerHTML += sliderHTML;
+  slidersContainer.innerHTML += sliderHTML; 
 }
+
+// 5. Math
+function calculateDistance(userScores, avengerScores) {
+  let sumOfSquares = 0;
+  for (let i = 0; i < 10; i++) {
+    let difference = userScores[i] - avengerScores[i];
+    sumOfSquares += (difference * difference);
+  }
+  return Math.sqrt(sumOfSquares);
+}
+
+// 6. Submit
+const submitBtn = document.getElementById("submit-btn");
+
+submitBtn.addEventListener("click", function() {
+  let userScores = [];
+  for (let i = 0; i < 10; i++) {
+    let sliderValue = document.getElementById("slider-" + i).value;
+    userScores.push(Number(sliderValue));
+  }
+
+  let bestMatch = "";
+  let lowestDistance = Infinity;
+
+  for (let i = 0; i < avengers.length; i++) {
+    let currentDistance = calculateDistance(userScores, avengers[i].traits);
+    if (currentDistance < lowestDistance) {
+      lowestDistance = currentDistance;
+      bestMatch = avengers[i].name;
+    }
+  }
+
+  alert("The math worked! Your closest match is: " + bestMatch);
+});
