@@ -6,7 +6,7 @@ A web app that matches your personality traits to an Avenger, using Euclidean di
 
 ### ✅ Day 1: Skeleton & UI
 - [x] Setup HTML, CSS, JS files.
-- [x] Iron Spider dark gradient theme.
+- [x] Dark gradient theme.
 - [x] Git & GitHub setup.
 
 ### ✅ Day 2: Dynamic Sliders
@@ -15,38 +15,43 @@ A web app that matches your personality traits to an Avenger, using Euclidean di
 - [x] 10 sliders generated via JS loop.
 - [x] Live updating numbers + approved descriptions.
 
-### ⏳ Day 3: The Math (Euclidean Distance)
-- [ ] Grab the 10 user inputs.
-- [ ] Write the Euclidean distance formula.
-- [ ] Calculate match and find the Avenger with the lowest distance.
-- [ ] Show a basic text result.
+### ✅ Day 3: The Math (Euclidean Distance)
+- [x] Grab the 10 user inputs.
+- [x] Write the Euclidean distance formula.
+- [x] Calculate match and find the Avenger with the lowest distance.
+- [x] Show a basic text result (alert).
+- [x] Fixed layout with glassmorphism card.
 
 ### ⏳ Day 4: The Result Screen UI
 - [ ] Design the final result screen (Big "You are..." text).
 - [ ] Show the Avenger's exact dialogue.
+- [ ] Implement the exact text flow: "Congratulations [Name]! You are an Avenger now!" -> "You are [Avenger]!" -> Dialogue.
+- [ ] Hide the quiz screen and show the result screen.
 - [ ] Handle exact ties (show multiple avengers if distance is 0.00).
 
 ### ⏳ Day 5: Chart.js Integration
 - [ ] Load Chart.js library.
-- [ ] Create the Bar Chart (User vs Avenger).
+- [ ] Calculate the percentage match (eg "You are 87% Iron Man" )and display on main screen
+- [ ] Create the Bar Chart (User vs Avenger) with cyan/purple theme colors.
 - [ ] Create the Donut Chart (Top 3 matches).
 
 ### ⏳ Day 6: Responsive Design & Mobile
 - [ ] Make sure it looks perfect on phone screens.
 - [ ] Fix any layout breaking on small screens.
+- [ ] Adjust the glass card padding for mobile (40px -> 20px).
 
 ### ⏳ Day 7: THE POLISH DAY (Do Not Forget!)
-- [ ] Layout: Wrap the quiz screen in a glassmorphism card so it doesn't look squished.
 - [ ] Sliders: Make them look like Iron Man HUD (thicker track, glowing purple dot).
-- [ ] Alignment: Decide between left-aligned card or center-aligned stacked sliders.
-- [ ] Add the 🕷️ favicon to the browser tab.
-- [ ] Animations: Add smooth transitions when switching screens.
+- [ ] Alignment: Tweak the spacing of the "5" number next to the sliders.
+- [ ] Add the favicon to the browser tab.
+- [ ] Animations: Add smooth fade-in/fade-out transitions when switching screens.
 - [ ] Use Adobe Express/Illustrator to design a custom background pattern or SVG icon (if needed).
-- [ ]Use Adobe Fonts to check if a premium font elevates the title design.
+- [ ] Use Adobe Fonts to check if a premium font elevates the title design.
 
 ### ⏳ Day 8: Audio & Effects
-- [ ] Add a "Click" sound effect or background music (optional).
 - [ ] Add confetti when the result is revealed (canvas-confetti library).
+- [ ] Add a simple "tap" sound effect when clicking the Proceed button.
+- [ ] Add Text-to-Speech: Use the browser's built-in speechSynthesis API to speak the Avenger's dialogue when the result is revealed.
 
 ### ⏳ Day 9: Final Testing & Bug Fixes
 - [ ] Playtest with weird names.
@@ -56,6 +61,6 @@ A web app that matches your personality traits to an Avenger, using Euclidean di
 ### ⏳ Day 10: Deployment & LinkedIn
 - [ ] Deploy to GitHub Pages (get the live link).
 - [ ] Write a killer README for recruiters.
-- [ ] Post on LinkedIn with the link.
 - [ ] Design a high-quality banner/thumbnail for the LinkedIn post using Adobe Express.
 - [ ] Use Adobe tools to capture/edit polished screenshots of the final app.
+- [ ] Post on LinkedIn with the link.

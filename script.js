@@ -12,6 +12,19 @@ const avengers = [
   { name: "Scarlet Witch", traits: [7, 8, 4, 5, 7, 4, 4, 7, 8, 5] }
 ];
 
+const dialogues = {
+  "Iron Man": "I am Iron Man.",
+  "Captain America": "I can do this all day.",
+  "Thor": "That's what heroes do.",
+  "Hulk": "Hulk smash!",
+  "Black Widow": "I'm always in control.",
+  "Hawkeye": "I never miss.",
+  "Spider-Man": "With great power comes great responsibility.",
+  "Captain Marvel": "Higher, further, faster, baby.",
+  "Ant-Man": "It's not about how big you are, it's about how big you fight.",
+  "Scarlet Witch": "I can't control their fear, only my own."
+};
+
 const traitNames = [
   "Intelligence", "Courage", "Humor", "Leadership", "Anger", 
   "Discipline", "Selfishness", "Swag", "Creativity", "Ego"
@@ -36,6 +49,11 @@ const quizScreen = document.getElementById("quiz-screen");
 const proceedBtn = document.getElementById("proceed-btn");
 const nameInput = document.getElementById("name-input");
 const greetingText = document.getElementById("greeting-text");
+const resultScreen = document.getElementById("result-screen");
+const congratsText = document.getElementById("congrats-text");
+const avengerNameText = document.getElementById("avenger-name");
+const avengerDialogueText = document.getElementById("avenger-dialogue");
+const restartBtn = document.getElementById("restart-btn");
 
 // 3. Proceed Button
 proceedBtn.addEventListener("click", function() {
@@ -86,22 +104,69 @@ function calculateDistance(userScores, avengerScores) {
 const submitBtn = document.getElementById("submit-btn");
 
 submitBtn.addEventListener("click", function() {
+  // 1. Grab user scores
   let userScores = [];
   for (let i = 0; i < 10; i++) {
     let sliderValue = document.getElementById("slider-" + i).value;
     userScores.push(Number(sliderValue));
   }
 
-  let bestMatch = "";
+  // 2. Calculate all distances
   let lowestDistance = Infinity;
+  let bestMatches = []; // Array to hold ties
 
   for (let i = 0; i < avengers.length; i++) {
     let currentDistance = calculateDistance(userScores, avengers[i].traits);
-    if (currentDistance < lowestDistance) {
+    
+    // If we found a strictly smaller distance, reset the array
+    if (currentDistance < lowestDistance - 0.001) {
       lowestDistance = currentDistance;
-      bestMatch = avengers[i].name;
+      bestMatches = [avengers[i].name];
+    } 
+    // If it's a tie (within 0.001 difference), add to the array
+    else if (Math.abs(currentDistance - lowestDistance) <= 0.001) {
+      bestMatches.push(avengers[i].name);
     }
   }
 
-  alert("The math worked! Your closest match is: " + bestMatch);
+  // 3. Prepare the text based on ties
+  const userName = nameInput.value;
+  let finalNameText = "";
+  let finalDialogue = "";
+
+  if (bestMatches.length === 1) {
+    // Single winner
+    finalNameText = `You are ${bestMatches[0]}!`;
+    finalDialogue = `"${dialogues[bestMatches[0]]}"`;
+  } else {
+    // Tie (e.g., "You are Iron Man or Spider-Man!")
+    const joinedNames = bestMatches.join(" or ");
+    finalNameText = `You are ${joinedNames}!`;
+    finalDialogue = `"Looks like you share traits with multiple heroes."`;
+  }
+
+  // 4. Update the HTML elements
+  congratsText.innerText = `Congratulations ${userName}!`;
+  avengerNameText.innerText = finalNameText;
+  avengerDialogueText.innerText = finalDialogue;
+
+  // 5. Switch screens
+  quizScreen.classList.add("hidden");
+  resultScreen.classList.remove("hidden");
+});
+
+// 6. Restart Button Logic
+restartBtn.addEventListener("click", function() {
+  // Show name screen, hide result screen
+  resultScreen.classList.add("hidden");
+  nameScreen.classList.remove("hidden");
+  
+  // Clear name input
+  nameInput.value = "";
+  
+  // Optional: Reset sliders to 5
+  for (let i = 0; i < 10; i++) {
+    document.getElementById("slider-" + i).value = 5;
+    document.getElementById("val-" + i).innerText = 5;
+  }
 });

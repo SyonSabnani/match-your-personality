@@ -153,3 +153,43 @@ input[type="range"] {
   white-space: normal !important;
   text-align: left !important;
 }
+/* --- RESULT SCREEN STYLES --- */
+#result-screen {
+  text-align: center;
+}
+
+#congrats-text {
+  color: #ffffff;
+  font-size: 1.5rem;
+  margin-bottom: 5px;
+}
+
+#avenger-name {
+  font-size: 3.5rem;
+  color: #00ffcc;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  text-shadow: 0 0 20px rgba(0, 255, 204, 0.4); /* Gives it a neon glow */
+  line-height: 1.2;
+}
+
+.dialogue {
+  font-size: 1.2rem;
+  font-style: italic;
+  color: #aaaaaa;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+#restart-btn {
+  background: transparent;
+  border: 2px solid #8a2be2;
+  color: #8a2be2;
+  transition: 0.3s;
+}
+
+#restart-btn:hover {
+  background: #8a2be2;
+  color: white;
+}
