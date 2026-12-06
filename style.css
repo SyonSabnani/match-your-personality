@@ -193,3 +193,43 @@ input[type="range"] {
   background: #8a2be2;
   color: white;
 }
+/* --- CHARTS DASHBOARD --- */
+.charts-container {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.percent-highlight {
+  font-size: 1.8rem;
+  color: #00ffcc;
+  text-align: center;
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+}
+
+.chart-box {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.chart-box h4 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #ffffff;
+  font-weight: 400;
+  font-size: 1.1rem;
+}
+
+/* This keeps the charts from growing infinitely tall */
+canvas {
+  max-height: 300px; 
+  width: 100% !important;
+}

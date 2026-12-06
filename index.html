@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Match Your Personality</title>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -31,6 +32,23 @@
     
     <h1 id="avenger-name">You are...</h1>
     <p class="dialogue" id="avenger-dialogue">"Dialogue goes here"</p>
+    
+        <!-- NEW: The Data Section -->
+    <div class="charts-container">
+      <h3 id="percent-text" class="percent-highlight">You are a 0% match!</h3>
+      
+      <!-- Donut Chart Box -->
+      <div class="chart-box">
+        <h4>Top 3 Matches</h4>
+        <canvas id="donutChart"></canvas>
+      </div>
+
+      <!-- Bar Chart Box -->
+      <div class="chart-box">
+        <h4>You vs Your Avenger</h4>
+        <canvas id="barChart"></canvas>
+      </div>
+    </div>
     
     <button id="restart-btn" style="margin-top: 40px; margin-left: 0;">Play Again</button>
   </div>

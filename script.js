@@ -55,6 +55,10 @@ const avengerNameText = document.getElementById("avenger-name");
 const avengerDialogueText = document.getElementById("avenger-dialogue");
 const restartBtn = document.getElementById("restart-btn");
 
+// Variables to hold chart instances so we can destroy them before redrawing
+let barChartInstance = null;
+let donutChartInstance = null;
+
 // 3. Proceed Button
 proceedBtn.addEventListener("click", function() {
   const userName = nameInput.value;
@@ -64,9 +68,9 @@ proceedBtn.addEventListener("click", function() {
     return;
   }
 
-  // Hide first screen, show second
   nameScreen.classList.add("hidden");
   quizScreen.classList.remove("hidden");
+  window.scrollTo(0,0);
   
   greetingText.innerText = `Alright ${userName}, rate yourself on these 10 traits:`;
 });
@@ -104,67 +108,128 @@ function calculateDistance(userScores, avengerScores) {
 const submitBtn = document.getElementById("submit-btn");
 
 submitBtn.addEventListener("click", function() {
-  // 1. Grab user scores
   let userScores = [];
   for (let i = 0; i < 10; i++) {
     let sliderValue = document.getElementById("slider-" + i).value;
     userScores.push(Number(sliderValue));
   }
 
-  // 2. Calculate all distances
-  let lowestDistance = Infinity;
-  let bestMatches = []; // Array to hold ties
-
+  // Calculate all distances and store them in an array
+  let allResults = [];
   for (let i = 0; i < avengers.length; i++) {
     let currentDistance = calculateDistance(userScores, avengers[i].traits);
-    
-    // If we found a strictly smaller distance, reset the array
-    if (currentDistance < lowestDistance - 0.001) {
-      lowestDistance = currentDistance;
-      bestMatches = [avengers[i].name];
-    } 
-    // If it's a tie (within 0.001 difference), add to the array
-    else if (Math.abs(currentDistance - lowestDistance) <= 0.001) {
-      bestMatches.push(avengers[i].name);
-    }
+    allResults.push({
+      name: avengers[i].name,
+      distance: currentDistance,
+      traits: avengers[i].traits
+    });
   }
 
-  // 3. Prepare the text based on ties
+  // Sort the array from smallest distance to largest
+  allResults.sort((a, b) => a.distance - b.distance);
+
+  // The winner is the first one
+  let bestMatch = allResults[0];
+  
+  // Calculate percentage
+  let matchPercentage = Math.max(0, Math.round(100 - (bestMatch.distance * 3.5)));
+
+  // Update HTML texts
   const userName = nameInput.value;
-  let finalNameText = "";
-  let finalDialogue = "";
-
-  if (bestMatches.length === 1) {
-    // Single winner
-    finalNameText = `You are ${bestMatches[0]}!`;
-    finalDialogue = `"${dialogues[bestMatches[0]]}"`;
-  } else {
-    // Tie (e.g., "You are Iron Man or Spider-Man!")
-    const joinedNames = bestMatches.join(" or ");
-    finalNameText = `You are ${joinedNames}!`;
-    finalDialogue = `"Looks like you share traits with multiple heroes."`;
-  }
-
-  // 4. Update the HTML elements
   congratsText.innerText = `Congratulations ${userName}!`;
-  avengerNameText.innerText = finalNameText;
-  avengerDialogueText.innerText = finalDialogue;
+  avengerNameText.innerText = `You are ${bestMatch.name}!`;
+  avengerDialogueText.innerText = `"${dialogues[bestMatch.name]}"`;
+  document.getElementById("percent-text").innerText = `You are a ${matchPercentage}% match!`;
 
-  // 5. Switch screens
+  // Switch screens
   quizScreen.classList.add("hidden");
   resultScreen.classList.remove("hidden");
+  window.scrollTo(0,0);
+
+  // Draw Charts
+  drawBarChart(userScores, bestMatch);
+  drawDonutChart(allResults);
 });
 
-// 6. Restart Button Logic
+// 7. Chart.js Functions
+function drawBarChart(userScores, bestMatch) {
+  const ctx = document.getElementById('barChart').getContext('2d');
+  
+  // If a chart already exists, destroy it before drawing a new one
+  if (barChartInstance) { barChartInstance.destroy(); }
+
+  barChartInstance = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: traitNames,
+      datasets: [
+        {
+          label: 'You',
+          data: userScores,
+          backgroundColor: '#8a2be2', // Purple
+          borderRadius: 4
+        },
+        {
+          label: bestMatch.name,
+          data: bestMatch.traits,
+          backgroundColor: '#00ffcc', // Cyan
+          borderRadius: 4
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        y: { beginAtZero: true, max: 10, grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#aaa' } },
+        x: { grid: { display: false }, ticks: { color: '#aaa', font: {size: 10} } }
+      },
+      plugins: {
+        legend: { labels: { color: '#fff' } }
+      }
+    }
+  });
+}
+
+function drawDonutChart(allResults) {
+  const ctx = document.getElementById('donutChart').getContext('2d');
+  
+  if (donutChartInstance) { donutChartInstance.destroy(); }
+
+  // Get top 3 matches for the donut chart
+  const top3 = allResults.slice(0, 3);
+  
+  // Calculate the percentage for each of the top 3 so the biggest slice is the winner
+  const top3Percentages = top3.map(match => Math.round(100 - (match.distance * 3.5)));
+
+  donutChartInstance = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: top3.map(match => match.name),
+      datasets: [{
+        data: top3Percentages, // Using percentages now!
+        backgroundColor: ['#00ffcc', '#8a2be2', '#aaaaaa'], // Cyan, Purple, Grey
+        borderWidth: 0
+      }]
+    },
+    options: {
+      responsive: true,
+      cutout: '70%', // Makes it a donut instead of a pie
+      plugins: {
+        legend: { position: 'bottom', labels: { color: '#fff' } }
+      }
+    }
+  });
+}
+   
+
+// 8. Restart Button Logic
 restartBtn.addEventListener("click", function() {
-  // Show name screen, hide result screen
   resultScreen.classList.add("hidden");
   nameScreen.classList.remove("hidden");
+  window.scrollTo(0,0);
   
-  // Clear name input
   nameInput.value = "";
   
-  // Optional: Reset sliders to 5
   for (let i = 0; i < 10; i++) {
     document.getElementById("slider-" + i).value = 5;
     document.getElementById("val-" + i).innerText = 5;
