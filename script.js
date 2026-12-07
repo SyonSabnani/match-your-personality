@@ -61,6 +61,7 @@ let donutChartInstance = null;
 
 // 3. Proceed Button
 proceedBtn.addEventListener("click", function() {
+  playTapSound();
   const userName = nameInput.value;
   
   if (userName === "") {
@@ -139,6 +140,16 @@ submitBtn.addEventListener("click", function() {
   congratsText.innerText = `Congratulations ${userName}!`;
   avengerNameText.innerText = `You are ${bestMatch.name}!`;
   avengerDialogueText.innerText = `"${dialogues[bestMatch.name]}"`;
+   
+  // Voice: Speak the dialogue
+  window.speechSynthesis.cancel(); // Pehle wali awaaz band karo
+  setTimeout(() => {
+    const speech = new SpeechSynthesisUtterance(dialogues[bestMatch.name]);
+    speech.rate = 1.0;  
+    speech.pitch = 1.0; 
+    window.speechSynthesis.speak(speech);
+  }, 800); // 800ms delay taaki pehle screen dikhe
+
   document.getElementById("percent-text").innerText = `You are a ${matchPercentage}% match!`;
 
   // Switch screens
@@ -149,6 +160,14 @@ submitBtn.addEventListener("click", function() {
   // Draw Charts
   drawBarChart(userScores, bestMatch);
   drawDonutChart(allResults);
+  
+  // Trigger Confetti!
+  confetti({
+    particleCount: 150,
+    spread: 70,
+    origin: { y: 0.6 },
+    colors: ['#00ffcc', '#8a2be2', '#ffffff'] // Cyan, Purple, White
+  });
 });
 
 // 7. Chart.js Functions
@@ -224,6 +243,9 @@ function drawDonutChart(allResults) {
 
 // 8. Restart Button Logic
 restartBtn.addEventListener("click", function() {
+  window.speechSynthesis.cancel();
+  playTapSound();
+  
   resultScreen.classList.add("hidden");
   nameScreen.classList.remove("hidden");
   window.scrollTo(0,0);
@@ -235,3 +257,29 @@ restartBtn.addEventListener("click", function() {
     document.getElementById("val-" + i).innerText = 5;
   }
 });
+
+// Tap Sound function (Instant & Soft)
+function playTapSound() {
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  
+  
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+
+  const oscillator = audioCtx.createOscillator();
+  const gainNode = audioCtx.createGain();
+  
+  oscillator.type = 'triangle';
+  oscillator.frequency.setValueAtTime(300, audioCtx.currentTime); 
+  oscillator.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.05); 
+  
+  gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+  gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
+  
+  oscillator.connect(gainNode);
+  gainNode.connect(audioCtx.destination);
+  
+  oscillator.start(audioCtx.currentTime); // Start immediately
+  oscillator.stop(audioCtx.currentTime + 0.05);
+}

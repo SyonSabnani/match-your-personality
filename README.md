@@ -41,12 +41,12 @@ A web app that matches your personality traits to an Avenger, using Euclidean di
 - [x] Adjust the glass card padding for mobile (40px -> 20px).
 
 ### ⏳ Day 7: THE POLISH DAY (Do Not Forget!)
-- [ ] Sliders: Make them look like Iron Man HUD (thicker track, glowing purple dot).
-- [ ] Alignment: Tweak the spacing of the "5" number next to the sliders.
-- [ ] Add the favicon to the browser tab, The "Data" Mask (Smart & Analytical).
-- [ ] Animations: Add smooth fade-in/fade-out transitions when switching screens.
-- [ ] Use Adobe Express/Illustrator to design a custom background pattern or SVG icon (if needed).
-- [ ] Use Adobe Fonts to check if a premium font elevates the title design.
+- [x] Sliders: Make them look like Iron Man HUD (thicker track, glowing purple dot).
+- [x] Alignment: Tweak the spacing of the "5" number next to the sliders.
+- [x] Add the favicon to the browser tab, The "Data" Mask (Smart & Analytical).
+- [x] Animations: Add smooth fade-in/fade-out transitions when switching screens.
+- [x] Use Adobe Express/Illustrator to design a custom background pattern or SVG icon (if needed).
+- [x] Use Adobe Fonts to check if a premium font elevates the title design.
 
 ### ⏳ Day 8: Audio & Effects
 - [ ] Add confetti when the result is revealed (canvas-confetti library).
