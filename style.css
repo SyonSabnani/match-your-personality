@@ -292,3 +292,85 @@ canvas {
     max-height: 250px; /* Make charts smaller on mobile */
   }
 }
+
+/* =========================================
+   DAY 7: THE POLISH DAY
+   ========================================= */
+
+/* 1. Screen transitions ke liye fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+  animation: fadeIn 0.5s ease-out forwards; 
+}
+
+/* 2. Sliders ko Iron Man HUD jaisa banane ke liye */
+input[type="range"] {
+  -webkit-appearance: none; 
+  appearance: none; 
+  width: 100%;
+  background: transparent;
+  cursor: pointer;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+/* Slider ka track aur usme chhote ticks (notches) */
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  background: repeating-linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.1) 10%,
+    rgba(255, 255, 255, 0.3) 10%,
+    rgba(255, 255, 255, 0.3) calc(10% + 2px)
+  );
+  border-radius: 10px;
+}
+
+/* Slider ka glowing purple dot (Thumb) */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: #8a2be2;
+  margin-top: -7px; 
+  box-shadow: 0 0 10px #8a2be2, 0 0 20px #8a2be2; 
+  transition: 0.3s;
+}
+
+/* Mouse slider par aane par Stark Gold color mein change hoga */
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2); 
+  background: #ffd700; 
+  box-shadow: 0 0 15px #ffd700, 0 0 25px #ffd700;
+}
+
+/* 3. Description ke boxes hatane ke liye taaki normal text lage */
+.description {
+  display: block;
+  font-size: 0.85rem;
+  color: #aaaaaa;
+  margin-top: 2px;
+  margin-bottom: 5px;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  line-height: 1.4;
+}
+
+/* 4. Number ke boxes hatane ke liye taaki clean dikhe */
+.slider-group span {
+  width: 30px;
+  text-align: right;
+  font-weight: bold;
+  color: #00ffcc;
+  font-size: 1.2rem;
+  background: transparent !important;
+  border: none !important;
+  margin-left: 15px;
+}

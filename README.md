@@ -23,22 +23,22 @@ A web app that matches your personality traits to an Avenger, using Euclidean di
 - [x] Fixed layout with glassmorphism card.
 
 ### ⏳ Day 4: The Result Screen UI
-- [ ] Design the final result screen (Big "You are..." text).
-- [ ] Show the Avenger's exact dialogue.
-- [ ] Implement the exact text flow: "Congratulations [Name]! You are an Avenger now!" -> "You are [Avenger]!" -> Dialogue.
-- [ ] Hide the quiz screen and show the result screen.
-- [ ] Handle exact ties (show multiple avengers if distance is 0.00).
+- [x] Design the final result screen (Big "You are..." text).
+- [x] Show the Avenger's exact dialogue.
+- [x] Implement the exact text flow: "Congratulations [Name]! You are an Avenger now!" -> "You are [Avenger]!" -> Dialogue.
+- [x] Hide the quiz screen and show the result screen.
+- [x] Handle exact ties (show multiple avengers if distance is 0.00).
 
 ### ⏳ Day 5: Chart.js Integration
-- [ ] Load Chart.js library.
-- [ ] Calculate the percentage match (eg "You are 87% Iron Man" )and display on main screen
-- [ ] Create the Bar Chart (User vs Avenger) with cyan/purple theme colors.
-- [ ] Create the Donut Chart (Top 3 matches).
+- [x] Load Chart.js library.
+- [x] Calculate the percentage match (eg "You are 87% Iron Man" )and display on main screen
+- [x] Create the Bar Chart (User vs Avenger) with cyan/purple theme colors.
+- [x] Create the Donut Chart (Top 3 matches).
 
 ### ⏳ Day 6: Responsive Design & Mobile
-- [ ] Make sure it looks perfect on phone screens.
-- [ ] Fix any layout breaking on small screens.
-- [ ] Adjust the glass card padding for mobile (40px -> 20px).
+- [x] Make sure it looks perfect on phone screens.
+- [x] Fix any layout breaking on small screens.
+- [x] Adjust the glass card padding for mobile (40px -> 20px).
 
 ### ⏳ Day 7: THE POLISH DAY (Do Not Forget!)
 - [ ] Sliders: Make them look like Iron Man HUD (thicker track, glowing purple dot).
