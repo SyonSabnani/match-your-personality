@@ -233,3 +233,62 @@ canvas {
   max-height: 300px; 
   width: 100% !important;
 }
+/* --- MOBILE RESPONSIVE DESIGN --- */
+@media screen and (max-width: 768px) {
+  
+  /* 1. Adjust the glass card padding and fit */
+  .container {
+    padding: 20px; 
+    border-radius: 0; /* On phones, full width looks better than rounded corners */
+    min-height: 100vh; /* Takes full height of the phone screen */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* 2. Shrink the main title */
+  h1 {
+    font-size: 2.2rem;
+  }
+
+  /* 3. Shrink the Result text */
+  #avenger-name {
+    font-size: 2.5rem;
+  }
+
+  /* 4. Make Input and Button stack on top of each other */
+  #name-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    margin-bottom: 15px; 
+  }
+
+  button {
+    margin-left: 0;
+    width: 100%; 
+  }
+
+  /* 5. Fix the Quiz Screen spacing */
+  #quiz-screen {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  /* 6. Adjust the charts so they don't overflow */
+  .chart-box {
+    padding: 10px;
+  }
+
+  .percent-highlight {
+    font-size: 1.4rem;
+  }
+  
+  canvas {
+    max-height: 250px; /* Make charts smaller on mobile */
+  }
+}
