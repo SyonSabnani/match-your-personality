@@ -64,7 +64,7 @@ proceedBtn.addEventListener("click", function() {
   playTapSound();
   const userName = nameInput.value;
   
-  if (userName === "") {
+  if (userName.trim() === "") {
     alert("Please enter your name!");
     return;
   }

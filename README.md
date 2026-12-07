@@ -49,9 +49,9 @@ A web app that matches your personality traits to an Avenger, using Euclidean di
 - [x] Use Adobe Fonts to check if a premium font elevates the title design.
 
 ### ⏳ Day 8: Audio & Effects
-- [ ] Add confetti when the result is revealed (canvas-confetti library).
-- [ ] Add a simple "tap" sound effect when clicking the Proceed button.
-- [ ] Add Text-to-Speech: Use the browser's built-in speechSynthesis API to speak the Avenger's dialogue when the result is revealed.
+- [x] Add confetti when the result is revealed (canvas-confetti library).
+- [x] Add a simple "tap" sound effect when clicking the Proceed button.
+- [x] Add Text-to-Speech: Use the browser's built-in speechSynthesis API to speak the Avenger's dialogue when the result is revealed.
 
 ### ⏳ Day 9: Final Testing & Bug Fixes
 - [ ] Playtest with weird names.
